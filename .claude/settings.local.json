@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(npm run:*)",
+      "Bash(find /Users/manikdhir17/Downloads -type d -maxdepth 2 -name *count* -o -maxdepth 2 -name *production*)",
+      "Bash(find /Users/manikdhir17/Production.Ai -maxdepth 3 -type f -name *.js -o -name *.html -o -name *.jsx -o -name *.ts -o -name *.tsx)"
+    ]
+  }
+}
