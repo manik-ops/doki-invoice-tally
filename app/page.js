@@ -46,6 +46,8 @@ function invoicesToRows(invoices) {
       Platform: inv.platform || detectPlatform(inv.bill_to_name),
       Location: inv.location || "",
       Vendor: inv.bill_to_name || "",
+      "Invoice Total":
+        typeof inv.invoice_total === "number" ? inv.invoice_total.toFixed(2) : "",
     };
     for (const code of SKU_CODES) {
       row[code] = "";
@@ -84,6 +86,9 @@ async function exportToXlsx(rows) {
       for (const col of TABLE_COLUMNS) {
         out[col] = r[col] || "";
       }
+      // Write the total as a number so it can be summed in Excel
+      const total = parseFloat(String(r["Invoice Total"]).replace(/,/g, ""));
+      out["Invoice Total"] = isNaN(total) ? "" : total;
       return out;
     }),
     { header: TABLE_COLUMNS }
@@ -94,7 +99,7 @@ async function exportToXlsx(rows) {
     if (col === "Vendor") return { wch: 40 };
     if (col === "Location" || col === "Platform") return { wch: 15 };
     if (col === "Invoice #" || col === "Invoice Date") return { wch: 16 };
-    if (col === "Total Quantity") return { wch: 14 };
+    if (col === "Total Quantity" || col === "Invoice Total") return { wch: 14 };
     return { wch: 8 };
   });
 
