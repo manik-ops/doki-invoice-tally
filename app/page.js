@@ -42,6 +42,7 @@ function invoicesToRows(invoices) {
   return invoices.map((inv) => {
     const row = {
       "Invoice #": inv.invoice_number || "",
+      "PO #": inv.po_number || "",
       "Invoice Date": inv.invoice_date || "",
       Platform: inv.platform || detectPlatform(inv.bill_to_name),
       Location: inv.location || "",
@@ -98,7 +99,7 @@ async function exportToXlsx(rows) {
   ws["!cols"] = TABLE_COLUMNS.map((col) => {
     if (col === "Vendor") return { wch: 40 };
     if (col === "Location" || col === "Platform") return { wch: 15 };
-    if (col === "Invoice #" || col === "Invoice Date") return { wch: 16 };
+    if (col === "Invoice #" || col === "PO #" || col === "Invoice Date") return { wch: 16 };
     if (col === "Total Quantity" || col === "Invoice Total") return { wch: 14 };
     return { wch: 8 };
   });
